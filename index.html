@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="">
+
+<head>
+  <meta charset="UTF-8">
+  <!-- <link rel="icon" href="/favicon.ico"> -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vite App</title>
+</head>
+
+<body>
+  <div id="app"></div>
+  <style>
+    body {
+      max-width: 375px;       /* 核心：限制最大宽度 */
+      margin: 0 auto;         /* 核心：左右自动居中 */
+      min-height: 100vh;      /* 保持高度占满 */
+      background-color: #ffffff; /* 内容区域背景色 */
+      box-shadow: 0 0 20px rgba(36, 30, 30, 0.1); /* 选填：加个阴影更好看，区分内容和背景 */
+    }
+    
+    /* 选填：给超出 375px 的区域加个灰色背景，像在浏览器里调试一样 */
+    html {
+      background-color: #ffffff; 
+    }
+  </style>
+  <script type="module" src="/src/main.ts"></script>
+  <script>
+    //=>根据当前设备的宽度,动态计算出REM的换算比例,实现页面中元素的等比缩放
+    ~(function anonymous(window) {
+      let computedREM = function computedREM() {
+        let winW = document.documentElement.clientWidth,
+          desW = 375;
+        if (winW >= 375) {
+          document.documentElement.style.fontSize = "20px";
+          return;
+        }
+        document.documentElement.style.fontSize = (winW / desW) * 100 + "px";
+      };
+      computedREM();
+      window.addEventListener("resize", computedREM);
+    })(window);
+  </script>
+</body>
+</html>
